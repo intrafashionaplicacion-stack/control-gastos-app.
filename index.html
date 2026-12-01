@@ -24,97 +24,89 @@
   </header>
 
   <main class="container">
-    <section class="summary-card" aria-live="polite">
-      <span class="summary-label">TOTAL SEGÚN LOS FILTROS</span>
-      <strong id="totalGastos">$0.00</strong>
-      <span id="totalRegistros">0 gastos</span>
+    <nav class="tabs" aria-label="Secciones de Control de Gastos">
+      <button type="button" class="tab-button active" data-tab="guardar" aria-selected="true">＋ <span>Guardar gasto</span></button>
+      <button type="button" class="tab-button" data-tab="consultar" aria-selected="false">⌕ <span>Consultar gasto</span></button>
+      <button type="button" class="tab-button" data-tab="historial" aria-selected="false">▤ <span>Historial</span></button>
+    </nav>
+
+    <section id="tab-guardar" class="tab-panel">
+      <section class="panel">
+        <div class="section-heading">
+          <div><h2 id="formTitle">Registrar gasto</h2><p>Completa los datos del gasto</p></div>
+          <span class="heading-icon" aria-hidden="true">＋</span>
+        </div>
+        <form id="gastoForm">
+          <input type="hidden" id="gastoId">
+          <div class="form-group">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" required>
+              <option value="">Seleccionar categoría</option>
+              <option>Alquiler locales</option><option>Nómina</option><option>Condominio</option>
+              <option>Pago Proveedores</option><option>Gastos Personales</option><option>Gastos Generales</option>
+            </select>
+          </div>
+          <div id="camposDinamicos" aria-live="polite"></div>
+          <div class="form-group">
+            <label for="monto">Monto (USD)</label>
+            <div class="amount-input"><span>$</span><input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required></div>
+          </div>
+          <div class="form-group"><label for="fecha">Fecha del gasto</label><input type="date" id="fecha" required></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-primary" id="guardarGasto">Guardar gasto</button>
+            <button type="button" class="btn-secondary" id="cancelarEdicion" hidden>Cancelar edición</button>
+          </div>
+        </form>
+      </section>
     </section>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div><h2 id="formTitle">Registrar gasto</h2><p>Completa los datos del gasto</p></div>
-        <span class="heading-icon" aria-hidden="true">＋</span>
-      </div>
-
-      <form id="gastoForm">
-        <input type="hidden" id="gastoId">
-        <div class="form-group">
-          <label for="categoria">Categoría</label>
-          <select id="categoria" required>
-            <option value="">Seleccionar categoría</option>
-            <option>Alquiler locales</option>
-            <option>Nómina</option>
-            <option>Condominio</option>
-            <option>Pago Proveedores</option>
-            <option>Gastos Personales</option>
-            <option>Gastos Generales</option>
+    <section id="tab-consultar" class="tab-panel" hidden>
+      <section class="summary-card" aria-live="polite">
+        <span class="summary-label">TOTAL SEGÚN LOS FILTROS</span>
+        <strong id="totalGastos">$0.00</strong>
+        <span id="totalRegistros">0 gastos</span>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><div><h2>Consultar gastos</h2><p>Filtra por fecha y categoría</p></div><span class="heading-icon" aria-hidden="true">⌕</span></div>
+        <div class="quick-filters" aria-label="Filtros rápidos">
+          <button type="button" class="filter-btn active" data-filter="hoy">Hoy</button>
+          <button type="button" class="filter-btn" data-filter="ayer">Ayer</button>
+          <button type="button" class="filter-btn" data-filter="antier">Antier</button>
+          <button type="button" class="filter-btn" data-filter="7dias">Hace 7 días</button>
+          <button type="button" class="filter-btn" data-filter="30dias">Hace 30 días</button>
+          <button type="button" class="filter-btn" data-filter="todos">Todos</button>
+        </div>
+        <div class="custom-date-section">
+          <h3>Rango personalizado</h3>
+          <div class="date-grid">
+            <div class="form-group"><label for="fechaInicio">Desde</label><input type="date" id="fechaInicio"></div>
+            <div class="form-group"><label for="fechaFin">Hasta</label><input type="date" id="fechaFin"></div>
+          </div>
+          <button type="button" id="aplicarFechas" class="btn-primary btn-small">Aplicar fechas</button>
+        </div>
+        <div class="form-group category-filter">
+          <label for="filtroCategoria">Categoría</label>
+          <select id="filtroCategoria">
+            <option value="">Todas las categorías</option>
+            <option>Alquiler locales</option><option>Nómina</option><option>Condominio</option>
+            <option>Pago Proveedores</option><option>Gastos Personales</option><option>Gastos Generales</option>
           </select>
         </div>
-
-        <div id="camposDinamicos" aria-live="polite"></div>
-
-        <div class="form-group">
-          <label for="monto">Monto (USD)</label>
-          <div class="amount-input"><span>$</span><input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required></div>
-        </div>
-        <div class="form-group">
-          <label for="fecha">Fecha del gasto</label>
-          <input type="date" id="fecha" required>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn-primary" id="guardarGasto">Guardar gasto</button>
-          <button type="button" class="btn-secondary" id="cancelarEdicion" hidden>Cancelar edición</button>
-        </div>
-      </form>
+        <button type="button" id="limpiarFiltros" class="btn-clear">Quitar filtros</button>
+      </section>
+      <section class="panel results-panel">
+        <div class="section-heading"><div><h2>Resultados de consulta</h2><p id="textoPeriodo">Gastos de hoy</p></div></div>
+        <div id="listaConsulta" class="expense-list"><div class="empty-state"><h3>No hay gastos en este filtro</h3></div></div>
+      </section>
     </section>
 
-    <section class="panel">
-      <div class="section-heading">
-        <div><h2>Consultar gastos</h2><p>El total se actualiza al cambiar los filtros</p></div>
-        <span class="heading-icon" aria-hidden="true">⌕</span>
-      </div>
-
-      <div class="quick-filters" aria-label="Filtros rápidos">
-        <button type="button" class="filter-btn active" data-filter="hoy">Hoy</button>
-        <button type="button" class="filter-btn" data-filter="ayer">Ayer</button>
-        <button type="button" class="filter-btn" data-filter="antier">Antier</button>
-        <button type="button" class="filter-btn" data-filter="7dias">Hace 7 días</button>
-        <button type="button" class="filter-btn" data-filter="30dias">Hace 30 días</button>
-        <button type="button" class="filter-btn" data-filter="todos">Todos</button>
-      </div>
-
-      <div class="custom-date-section">
-        <h3>Rango personalizado</h3>
-        <div class="date-grid">
-          <div class="form-group"><label for="fechaInicio">Desde</label><input type="date" id="fechaInicio"></div>
-          <div class="form-group"><label for="fechaFin">Hasta</label><input type="date" id="fechaFin"></div>
+    <section id="tab-historial" class="tab-panel" hidden>
+      <section class="panel">
+        <div class="section-heading"><div><h2>Historial de gastos</h2><p>Todos los gastos registrados, del más reciente al más antiguo</p></div><span class="heading-icon" aria-hidden="true">▤</span></div>
+        <div id="listaGastos" class="expense-list">
+          <div class="empty-state"><div class="empty-icon">♡</div><h3>No hay gastos registrados</h3><p>Cuando registres un gasto aparecerá aquí.</p></div>
         </div>
-        <button type="button" id="aplicarFechas" class="btn-primary btn-small">Aplicar fechas</button>
-      </div>
-
-      <div class="form-group category-filter">
-        <label for="filtroCategoria">Categoría</label>
-        <select id="filtroCategoria">
-          <option value="">Todas las categorías</option>
-          <option>Alquiler locales</option>
-          <option>Nómina</option>
-          <option>Condominio</option>
-          <option>Pago Proveedores</option>
-          <option>Gastos Personales</option>
-          <option>Gastos Generales</option>
-        </select>
-      </div>
-      <button type="button" id="limpiarFiltros" class="btn-clear">Quitar filtros</button>
-    </section>
-
-    <section class="panel">
-      <div class="section-heading">
-        <div><h2>Historial de gastos</h2><p id="textoPeriodo">Gastos de hoy</p></div>
-        <span class="heading-icon" aria-hidden="true">▤</span>
-      </div>
-      <div id="listaGastos" class="expense-list">
-        <div class="empty-state"><div class="empty-icon">♡</div><h3>No hay gastos registrados</h3><p>Cuando registres un gasto aparecerá aquí.</p></div>
-      </div>
+      </section>
     </section>
 
     <p class="local-note"><span aria-hidden="true">🔒</span> Tus registros se guardan únicamente en este teléfono.</p>
