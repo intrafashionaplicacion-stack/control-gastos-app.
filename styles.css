@@ -69,3 +69,12 @@ button{cursor:pointer;touch-action:manipulation}
 .dynamic-field{margin-bottom:15px}
 @media(min-width:500px){.container{padding-left:22px;padding-right:22px}.panel{padding:22px}.form-actions{flex-direction:row}.form-actions button{flex:1}}
 @media(max-width:360px){.header-content h1{font-size:19px}.app-logo{width:53px;height:53px}.panel{padding:15px 12px}.quick-filters{gap:6px}.filter-btn{font-size:10px}}
+
+/* Navegación por pestañas */
+.tab-navigation{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-width:650px;margin:0 auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 3px 12px rgba(67,32,53,.06)}
+.tab-button{min-width:0;min-height:54px;border:1px solid #f4d6e5;border-radius:12px;background:#fff;color:#7b6472;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:21px;font-weight:900}
+.tab-button span{font-size:10px;white-space:nowrap;font-weight:900}
+.tab-button.active{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 10px rgba(237,22,131,.18)}
+.tab-panel[hidden]{display:none!important}
+.tab-panel{min-width:0}
+.tab-panel>.panel{margin-bottom:15px}

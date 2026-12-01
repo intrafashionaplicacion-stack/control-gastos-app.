@@ -278,6 +278,7 @@
 
     resetForm();
     render();
+    if (window.cambiarPestanaGastos) window.cambiarPestanaGastos("panelGuardar");
     showNotice(id ? "Gasto actualizado correctamente." : "Gasto guardado correctamente.");
   });
 
@@ -298,6 +299,7 @@
       $("formTitle").textContent = "Editar gasto";
       $("guardarGasto").textContent = "Guardar cambios";
       $("cancelarEdicion").hidden = false;
+      if (window.cambiarPestanaGastos) window.cambiarPestanaGastos("panelGuardar");
       form.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
