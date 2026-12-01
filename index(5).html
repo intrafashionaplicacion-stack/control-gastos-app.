@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ed1683">
+  <meta name="description" content="Registra y consulta tus gastos de forma sencilla.">
+  <title>Control de Gastos</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="logo-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="logo-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <img src="logo-192.png" alt="Logo Control de Gastos" class="app-logo">
+      <div>
+        <h1>Control de Gastos</h1>
+        <p>Organiza y controla tu dinero</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="tab-screen" id="pantallaGuardar">
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2 id="formTitle">Registrar gasto</h2><p>Completa los datos del gasto</p></div>
+        <span class="heading-icon" aria-hidden="true">＋</span>
+      </div>
+
+      <form id="gastoForm">
+        <input type="hidden" id="gastoId">
+        <div class="form-group">
+          <label for="categoria">Categoría</label>
+          <select id="categoria" required>
+            <option value="">Seleccionar categoría</option>
+            <option>Alquiler locales</option>
+            <option>Nómina</option>
+            <option>Condominio</option>
+            <option>Pago Proveedores</option>
+            <option>Gastos Personales</option>
+            <option>Gastos Generales</option>
+          </select>
+        </div>
+
+        <div id="camposDinamicos" aria-live="polite"></div>
+
+        <div class="form-group">
+          <label for="monto">Monto (USD)</label>
+          <div class="amount-input"><span>$</span><input type="number" id="monto" placeholder="0.00" min="0.01" step="0.01" inputmode="decimal" required></div>
+        </div>
+        <div class="form-group">
+          <label for="fecha">Fecha del gasto</label>
+          <input type="date" id="fecha" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="guardarGasto">Guardar gasto</button>
+          <button type="button" class="btn-secondary" id="cancelarEdicion" hidden>Cancelar edición</button>
+        </div>
+      </form>
+    </section>
+
+    </section>
+
+    <section class="tab-screen" id="pantallaConsultar" hidden>
+    <section class="summary-card" aria-live="polite">
+      <span class="summary-label">TOTAL SEGÚN LOS FILTROS</span>
+      <strong id="totalGastos">$0.00</strong>
+      <span id="totalRegistros">0 gastos</span>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Consultar gastos</h2><p>El total se actualiza al cambiar los filtros</p></div>
+        <span class="heading-icon" aria-hidden="true">⌕</span>
+      </div>
+
+      <div class="quick-filters" aria-label="Filtros rápidos">
+        <button type="button" class="filter-btn active" data-filter="hoy">Hoy</button>
+        <button type="button" class="filter-btn" data-filter="ayer">Ayer</button>
+        <button type="button" class="filter-btn" data-filter="antier">Antier</button>
+        <button type="button" class="filter-btn" data-filter="7dias">Hace 7 días</button>
+        <button type="button" class="filter-btn" data-filter="30dias">Hace 30 días</button>
+        <button type="button" class="filter-btn" data-filter="todos">Todos</button>
+      </div>
+
+      <div class="custom-date-section">
+        <h3>Rango personalizado</h3>
+        <div class="date-grid">
+          <div class="form-group"><label for="fechaInicio">Desde</label><input type="date" id="fechaInicio"></div>
+          <div class="form-group"><label for="fechaFin">Hasta</label><input type="date" id="fechaFin"></div>
+        </div>
+        <button type="button" id="aplicarFechas" class="btn-primary btn-small">Aplicar fechas</button>
+      </div>
+
+      <div class="form-group category-filter">
+        <label for="filtroCategoria">Categoría</label>
+        <select id="filtroCategoria">
+          <option value="">Todas las categorías</option>
+          <option>Alquiler locales</option>
+          <option>Nómina</option>
+          <option>Condominio</option>
+          <option>Pago Proveedores</option>
+          <option>Gastos Personales</option>
+          <option>Gastos Generales</option>
+        </select>
+      </div>
+      <button type="button" id="limpiarFiltros" class="btn-clear">Quitar filtros</button>
+    </section>
+
+    </section>
+
+    <section class="tab-screen" id="pantallaHistorial" hidden>
+    <section class="panel">
+      <div class="section-heading">
+        <div><h2>Historial de gastos</h2><p id="textoPeriodo">Gastos de hoy</p></div>
+        <span class="heading-icon" aria-hidden="true">▤</span>
+      </div>
+      <div id="listaGastos" class="expense-list">
+        <div class="empty-state"><div class="empty-icon">♡</div><h3>No hay gastos registrados</h3><p>Cuando registres un gasto aparecerá aquí.</p></div>
+      </div>
+    </section>
+
+    </section>
+
+    <p class="local-note"><span aria-hidden="true">🔒</span> Tus registros se guardan únicamente en este teléfono.</p>
+  </main>
+
+
+  <nav class="bottom-tabs" aria-label="Navegación principal">
+    <button type="button" class="bottom-tab active" data-screen="pantallaGuardar" aria-current="page">
+      <span class="bottom-tab-icon">＋</span><span>Guardar gastos</span>
+    </button>
+    <button type="button" class="bottom-tab" data-screen="pantallaConsultar">
+      <span class="bottom-tab-icon">⌕</span><span>Consultar gasto</span>
+    </button>
+    <button type="button" class="bottom-tab" data-screen="pantallaHistorial">
+      <span class="bottom-tab-icon">▤</span><span>Historial</span>
+    </button>
+  </nav>
+  <style>
+    .tab-screen[hidden]{display:none!important}
+    body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+    .bottom-tabs{position:fixed;z-index:100;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f0dce6;box-shadow:0 -4px 18px rgba(55,20,40,.09)}
+    .bottom-tab{min-width:0;min-height:58px;border:0;border-radius:13px;background:transparent;color:#786875;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;font-weight:800;padding:5px 2px}
+    .bottom-tab-icon{font-size:23px;line-height:1;font-weight:900}
+    .bottom-tab.active{background:#fff0f7;color:#ed1683}
+    .bottom-tab:focus-visible{outline:2px solid #ed1683;outline-offset:2px}
+    @media(min-width:650px){.bottom-tabs{max-width:650px;left:50%;right:auto;width:100%;transform:translateX(-50%);border-left:1px solid #f0dce6;border-right:1px solid #f0dce6;border-radius:16px 16px 0 0}}
+  </style>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll(".bottom-tab");
+      const screens = document.querySelectorAll(".tab-screen");
+      window.mostrarPantallaGastos = (id) => {
+        screens.forEach(screen => screen.hidden = screen.id !== id);
+        buttons.forEach(button => {
+          const active = button.dataset.screen === id;
+          button.classList.toggle("active", active);
+          if (active) button.setAttribute("aria-current", "page");
+          else button.removeAttribute("aria-current");
+        });
+        window.scrollTo({top: 0, behavior: "smooth"});
+      };
+      buttons.forEach(button => button.addEventListener("click", () => window.mostrarPantallaGastos(button.dataset.screen)));
+
+      // Al elegir Editar en el historial, abre la pantalla del formulario.
+      const list = document.getElementById("listaGastos");
+      list.addEventListener("click", event => {
+        if (event.target.closest('button[data-action="edit"]')) {
+          window.mostrarPantallaGastos("pantallaGuardar");
+        }
+      }, true);
+    })();
+  </script>
+
+  <div id="notificacion" class="notification" role="status" aria-live="polite"></div>
+  <footer class="app-footer">Control de Gastos <span>Hecho para llevar tus cuentas con claridad ♡</span></footer>
+</body>
+</html>
