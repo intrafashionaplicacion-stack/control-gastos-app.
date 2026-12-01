@@ -16,21 +16,18 @@
   <header class="app-header">
     <div class="header-content">
       <img src="logo-192.png" alt="Logo Control de Gastos" class="app-logo">
-      <div>
-        <h1>Control de Gastos</h1>
-        <p>Organiza y controla tu dinero</p>
-      </div>
+      <div><h1>Control de Gastos</h1><p>Organiza y controla tu dinero</p></div>
     </div>
   </header>
 
-  <main class="container">
-    <nav class="tabs" aria-label="Secciones de Control de Gastos">
-      <button type="button" class="tab-button active" data-tab="guardar" aria-selected="true">＋ <span>Guardar gasto</span></button>
-      <button type="button" class="tab-button" data-tab="consultar" aria-selected="false">⌕ <span>Consultar gasto</span></button>
-      <button type="button" class="tab-button" data-tab="historial" aria-selected="false">▤ <span>Historial</span></button>
-    </nav>
+  <nav class="tab-navigation" role="tablist" aria-label="Secciones de la aplicación">
+    <button type="button" class="tab-button active" id="tabGuardar" role="tab" aria-selected="true" aria-controls="panelGuardar" data-tab="panelGuardar">＋<span>Guardar gasto</span></button>
+    <button type="button" class="tab-button" id="tabConsultar" role="tab" aria-selected="false" aria-controls="panelConsultar" data-tab="panelConsultar">⌕<span>Consultar gasto</span></button>
+    <button type="button" class="tab-button" id="tabHistorial" role="tab" aria-selected="false" aria-controls="panelHistorial" data-tab="panelHistorial">▤<span>Historial</span></button>
+  </nav>
 
-    <section id="tab-guardar" class="tab-panel">
+  <main class="container">
+    <section class="tab-panel active" id="panelGuardar" role="tabpanel" aria-labelledby="tabGuardar">
       <section class="panel">
         <div class="section-heading">
           <div><h2 id="formTitle">Registrar gasto</h2><p>Completa los datos del gasto</p></div>
@@ -60,14 +57,17 @@
       </section>
     </section>
 
-    <section id="tab-consultar" class="tab-panel" hidden>
+    <section class="tab-panel" id="panelConsultar" role="tabpanel" aria-labelledby="tabConsultar" hidden>
       <section class="summary-card" aria-live="polite">
         <span class="summary-label">TOTAL SEGÚN LOS FILTROS</span>
         <strong id="totalGastos">$0.00</strong>
         <span id="totalRegistros">0 gastos</span>
       </section>
       <section class="panel">
-        <div class="section-heading"><div><h2>Consultar gastos</h2><p>Filtra por fecha y categoría</p></div><span class="heading-icon" aria-hidden="true">⌕</span></div>
+        <div class="section-heading">
+          <div><h2>Consultar gastos</h2><p>El total se actualiza al cambiar los filtros</p></div>
+          <span class="heading-icon" aria-hidden="true">⌕</span>
+        </div>
         <div class="quick-filters" aria-label="Filtros rápidos">
           <button type="button" class="filter-btn active" data-filter="hoy">Hoy</button>
           <button type="button" class="filter-btn" data-filter="ayer">Ayer</button>
@@ -94,15 +94,14 @@
         </div>
         <button type="button" id="limpiarFiltros" class="btn-clear">Quitar filtros</button>
       </section>
-      <section class="panel results-panel">
-        <div class="section-heading"><div><h2>Resultados de consulta</h2><p id="textoPeriodo">Gastos de hoy</p></div></div>
-        <div id="listaConsulta" class="expense-list"><div class="empty-state"><h3>No hay gastos en este filtro</h3></div></div>
-      </section>
     </section>
 
-    <section id="tab-historial" class="tab-panel" hidden>
+    <section class="tab-panel" id="panelHistorial" role="tabpanel" aria-labelledby="tabHistorial" hidden>
       <section class="panel">
-        <div class="section-heading"><div><h2>Historial de gastos</h2><p>Todos los gastos registrados, del más reciente al más antiguo</p></div><span class="heading-icon" aria-hidden="true">▤</span></div>
+        <div class="section-heading">
+          <div><h2>Historial de gastos</h2><p id="textoPeriodo">Gastos de hoy</p></div>
+          <span class="heading-icon" aria-hidden="true">▤</span>
+        </div>
         <div id="listaGastos" class="expense-list">
           <div class="empty-state"><div class="empty-icon">♡</div><h3>No hay gastos registrados</h3><p>Cuando registres un gasto aparecerá aquí.</p></div>
         </div>
@@ -114,5 +113,25 @@
 
   <div id="notificacion" class="notification" role="status" aria-live="polite"></div>
   <footer class="app-footer">Control de Gastos <span>Hecho para llevar tus cuentas con claridad ♡</span></footer>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll(".tab-button");
+      const panels = document.querySelectorAll(".tab-panel");
+      window.cambiarPestanaGastos = (id) => {
+        buttons.forEach(button => {
+          const active = button.dataset.tab === id;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        panels.forEach(panel => {
+          const active = panel.id === id;
+          panel.hidden = !active;
+          panel.classList.toggle("active", active);
+        });
+        window.scrollTo({top: 0, behavior: "smooth"});
+      };
+      buttons.forEach(button => button.addEventListener("click", () => window.cambiarPestanaGastos(button.dataset.tab)));
+    })();
+  </script>
 </body>
 </html>
